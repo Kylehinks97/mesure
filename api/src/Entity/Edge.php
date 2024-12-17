@@ -16,6 +16,15 @@ class Edge
     #[ORM\Column]
     private int $length;
 
+    #[ORM\ManyToOne(targetEntity: Surface::class, inversedBy: 'edges')]
+    #[ORM\JoinColumn(nullable: false)]
+    private Surface $surface;
+
+    public function __construct(int $length)
+    {
+        $this->length = $length;
+    }
+
     public function getId(): int
     {
         return $this->id;
@@ -29,6 +38,18 @@ class Edge
     public function setLength(int $length): static
     {
         $this->length = $length;
+
+        return $this;
+    }
+
+    public function getSurface(): ?Surface
+    {
+        return $this->surface;
+    }
+
+    public function setSurface(?Surface $surface): static
+    {
+        $this->surface = $surface;
 
         return $this;
     }

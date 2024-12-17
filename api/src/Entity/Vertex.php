@@ -19,6 +19,10 @@ class Vertex
     #[ORM\Column]
     private int $y;
 
+    #[ORM\ManyToOne(targetEntity: Surface::class, inversedBy: 'vertices')]
+    #[ORM\JoinColumn(nullable: false)]
+    private Surface $surface;
+
     public function __construct(int $x, int $y) {
         $this->x = $x;
         $this->y = $y;
@@ -49,6 +53,18 @@ class Vertex
     public function setY(int $y): static
     {
         $this->y = $y;
+
+        return $this;
+    }
+
+    public function getSurface(): ?Surface
+    {
+        return $this->surface;
+    }
+
+    public function setSurface(?Surface $surface): static
+    {
+        $this->surface = $surface;
 
         return $this;
     }
