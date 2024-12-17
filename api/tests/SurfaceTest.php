@@ -5,6 +5,8 @@ namespace App\Tests;
 use App\Entity\Edge;
 use App\Entity\Surface;
 use App\Entity\Vertex;
+use App\Factory\EdgeFactory;
+use App\Factory\VertexFactory;
 use PHPUnit\Framework\TestCase;
 
 class SurfaceTest extends TestCase
@@ -12,22 +14,21 @@ class SurfaceTest extends TestCase
     public Surface $surface;
     public array $vertices;
     public array $edges;
+    public VertexFactory $vertexFactory;
+    public EdgeFactory $edgeFactory;
 
     public function setUp(): void
     {
         parent::setUp();
 
-        $vertices = [
-            new Vertex(0, 10),
-            new Vertex(10, 10),
-            new Vertex(10, 0)
-        ];
+        $this->vertexFactory = new VertexFactory();
+        $this->edgeFactory = new EdgeFactory();
 
-        $edges = [
-            new Edge(10),
-            new Edge(10),
-            new Edge(10)
-        ];
+        $vertices = $this->vertexFactory->generateSquareVertices(10);
+        $edges = $this->edgeFactory->generateSquareEdges(10);
+
+        $this->vertices = $vertices;
+        $this->edges = $edges;
 
         $surface = new Surface(
             name: 'test',
@@ -36,8 +37,6 @@ class SurfaceTest extends TestCase
         );
 
         $this->surface = $surface;
-        $this->vertices = $vertices;
-        $this->edges = $edges;
     }
 
     public function test_I_can_make_a_valid_surface(): void
@@ -47,35 +46,35 @@ class SurfaceTest extends TestCase
         $this->assertEquals('test', $surface->getName());
 
         // Test Vertices
-        $this->assertEquals(3, $surface->getEdges()->count());
+        $this->assertEquals(4, $surface->getEdges()->count());
         $this->assertEquals($this->vertices, $surface->getVertices()->toArray());
 
         $newVertex = new Vertex(1, 0);
 
         $surface->addVertex($newVertex);
 
-        $this->assertEquals(4, $surface->getVertices()->count());
+        $this->assertEquals(5, $surface->getVertices()->count());
         $this->assertNotEquals($this->vertices, $surface->getVertices()->toArray());
 
         $surface->removeVertex($newVertex);
 
-        $this->assertEquals(3, $surface->getVertices()->count());
+        $this->assertEquals(4, $surface->getVertices()->count());
         $this->assertEquals($this->vertices, $surface->getVertices()->toArray());
 
         // Test Edges
-        $this->assertEquals(3, $surface->getEdges()->count());
+        $this->assertEquals(4, $surface->getEdges()->count());
         $this->assertEquals($this->edges, $surface->getEdges()->toArray());
 
         $newEdge = new Edge(10);
 
         $surface->addEdge($newEdge);
 
-        $this->assertEquals(4, $surface->getEdges()->count());
+        $this->assertEquals(5, $surface->getEdges()->count());
         $this->assertNotEquals($this->edges, $surface->getEdges()->toArray());
 
         $surface->removeEdge($newEdge);
 
-        $this->assertEquals(3, $surface->getEdges()->count());
+        $this->assertEquals(4, $surface->getEdges()->count());
         $this->assertEquals($this->edges, $surface->getEdges()->toArray());
     }
 
@@ -107,7 +106,7 @@ class SurfaceTest extends TestCase
 
         $surface->addEdges($this->edges);
 
-        $this->assertEquals(3, $surface->getEdges()->count());
+        $this->assertEquals(4, $surface->getEdges()->count());
     }
 
     public function test_I_can_add_multiple_vertices(): void
@@ -120,6 +119,6 @@ class SurfaceTest extends TestCase
 
         $surface->addVertices($this->vertices);
 
-        $this->assertEquals(3, $surface->getVertices()->count());
+        $this->assertEquals(4, $surface->getVertices()->count());
     }
 }
