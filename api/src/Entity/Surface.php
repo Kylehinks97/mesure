@@ -30,6 +30,10 @@ class Surface
     #[ORM\OneToMany(targetEntity: Vertex::class, mappedBy: 'surface', orphanRemoval: true)]
     private Collection $vertices;
 
+    #[ORM\ManyToOne(targetEntity: Room::class, inversedBy: 'surfaces')]
+    #[ORM\JoinColumn(nullable: false)]
+    private Room $room;
+
     public function __construct(string $name, array $vertices, array $edges)
     {
         $this->name = $name;
@@ -122,7 +126,7 @@ class Surface
         }
     }
 
-    public function removeEdges(array $edges)
+    public function removeEdges(array $edges): void
     {
         foreach ($edges as $edge) {
             if (!$edge instanceof Edge) {
@@ -132,7 +136,7 @@ class Surface
         }
     }
 
-    public function removeVertices(array $vertices)
+    public function removeVertices(array $vertices): void
     {
         foreach ($vertices as $vertex) {
             if (!$vertex instanceof Vertex) {
@@ -140,5 +144,17 @@ class Surface
             }
             $this->vertices->removeElement($vertex);
         }
+    }
+
+    public function getRoom(): Room
+    {
+        return $this->room;
+    }
+
+    public function setRoom(Room $room): static
+    {
+        $this->room = $room;
+
+        return $this;
     }
 }
