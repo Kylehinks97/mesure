@@ -21,4 +21,12 @@ class RoomFactoryTest extends TestCase
         $this->assertEquals(10, $room->getSurfaces()->count());
         $this->assertNotNull($room->getName());
     }
+
+    public function test_generate_multiple_rooms(): void
+    {
+        $rooms = $this->roomFactory->generateRooms(3, 4);
+
+        $this->assertCount(3, $rooms);
+        $this->assertEquals(4, $rooms[0]->getSurfaces()->count());
+    }
 }

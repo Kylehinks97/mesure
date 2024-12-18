@@ -30,4 +30,15 @@ class RoomFactory
             surfaces: $surfaces,
         );
     }
+
+    public function generateRooms(int $roomCount, $surfaceCount): array
+    {
+        $rooms = [];
+
+        for ($i = 0; $i < $roomCount; $i++) {
+            $rooms[] = $this->generateRoom($surfaceCount);
+        }
+
+        return $rooms;
+    }
 }
