@@ -62,4 +62,12 @@ class SurfaceFactoryTest extends TestCase
         $this->assertEquals(0, $surface->getVertices()[3]->getX());
         $this->assertEquals(10, $surface->getVertices()[3]->getY());
     }
+
+    public function test_generate_a_given_number_of_surfaces(): void
+    {
+        $surfaces = $this->surfaceFactory->generateSurfaces(17);
+
+        $this->assertCount(17, $surfaces);
+        $this->assertNotEquals($surfaces[0], $surfaces[1]);
+    }
 }

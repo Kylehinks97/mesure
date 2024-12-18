@@ -44,4 +44,19 @@ class SurfaceFactory
             edges: (new EdgeFactory())->generateRectangularEdges($width, $height)
         );
     }
+
+    public function generateSurfaces(int $surfaceCount): array
+    {
+        $surfaces = [];
+
+        for ($i = 0; $i < $surfaceCount; $i++) {
+            if ($i % 2 === 0) {
+                $surfaces[] = $this->generateSquareSurface(random_int(10, 100));
+            } else {
+                $surfaces[] = $this->generateRectangularSurface(random_int(10, 100), random_int(10, 100));
+            }
+        }
+
+        return $surfaces;
+    }
 }
