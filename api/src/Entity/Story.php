@@ -25,9 +25,10 @@ class Story
     #[ORM\OneToMany(targetEntity: Room::class, mappedBy: 'story',  cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $rooms;
 
-    public function __construct()
+    public function __construct(string $name, array $rooms)
     {
-        $this->rooms = new ArrayCollection();
+        $this->name = $name;
+        $this->rooms = new ArrayCollection($rooms);
     }
 
     public function getId(): int
@@ -65,15 +66,30 @@ class Story
         return $this;
     }
 
-    public function removeRoom(Room $room): static
+    public function removeRoom(Room $room): void
     {
-        if ($this->rooms->removeElement($room)) {
-            // set the owning side to null (unless already changed)
-            if ($room->getStory() === $this) {
-                $room->setStory(null);
-            }
-        }
+        $this->rooms->removeElement($room);
+    }
 
-        return $this;
+    public function removeRooms(array $rooms): void
+    {
+        foreach ($rooms as $room) {
+            if (!$room instanceof Room) {
+                throw new \RuntimeException('Room must be an instance of Room');
+            }
+
+            $this->rooms->removeElement($room);
+        }
+    }
+
+    public function addRooms(array $rooms): void
+    {
+        foreach ($rooms as $room) {
+            if (!$room instanceof Room) {
+                throw new \RuntimeException('Room must be an instance of Room');
+            }
+
+            $this->rooms->add($room);
+        }
     }
 }
