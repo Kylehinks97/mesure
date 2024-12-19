@@ -25,6 +25,10 @@ class Room
     #[ORM\OneToMany(targetEntity: Surface::class, mappedBy: 'room', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $surfaces;
 
+    #[ORM\ManyToOne(targetEntity: Story::class, cascade: ['persist', 'remove'], inversedBy: 'rooms')]
+    #[ORM\JoinColumn(nullable: false)]
+    private Story $story;
+
     public function __construct(string $name, array $surfaces)
     {
         $this->name = $name;
@@ -89,5 +93,17 @@ class Room
             }
             $this->surfaces->add($surface);
         }
+    }
+
+    public function getStory(): Story
+    {
+        return $this->story;
+    }
+
+    public function setStory(Story $story): static
+    {
+        $this->story = $story;
+
+        return $this;
     }
 }
