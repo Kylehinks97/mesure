@@ -3,9 +3,11 @@
 namespace App\Tests;
 
 use App\Entity\Edge;
+use App\Entity\Room;
 use App\Entity\Surface;
 use App\Entity\Vertex;
 use App\Factory\EdgeFactory;
+use App\Factory\RoomFactory;
 use App\Factory\VertexFactory;
 use PHPUnit\Framework\TestCase;
 
@@ -16,6 +18,8 @@ class SurfaceTest extends TestCase
     public array $edges;
     public VertexFactory $vertexFactory;
     public EdgeFactory $edgeFactory;
+    public RoomFactory $roomFactory;
+    public Room $room;
 
     public function setUp(): void
     {
@@ -23,19 +27,26 @@ class SurfaceTest extends TestCase
 
         $this->vertexFactory = new VertexFactory();
         $this->edgeFactory = new EdgeFactory();
+        $this->roomFactory = new RoomFactory();
 
-        $vertices = $this->vertexFactory->generateSquareVertices(10);
-        $edges = $this->edgeFactory->generateSquareEdges(10);
-
-        $this->vertices = $vertices;
-        $this->edges = $edges;
+        $room = $this->roomFactory->generateRoom(1);
+        $this->room = $room;
 
         $surface = new Surface(
             name: 'test',
-            vertices: $vertices,
-            edges : $edges
+            vertices: [],
+            edges : [],
+            room: $this->room
         );
 
+        $vertices = $this->vertexFactory->generateSquareVertices(10, $surface);
+        $edges = $this->edgeFactory->generateSquareEdgesForSurface(10, $surface);
+
+        $surface->addEdges($edges);
+        $surface->addVertices($vertices);
+
+        $this->vertices = $vertices;
+        $this->edges = $edges;
         $this->surface = $surface;
     }
 
@@ -49,7 +60,7 @@ class SurfaceTest extends TestCase
         $this->assertEquals(4, $surface->getEdges()->count());
         $this->assertEquals($this->vertices, $surface->getVertices()->toArray());
 
-        $newVertex = new Vertex(1, 0);
+        $newVertex = new Vertex(1, 0, $surface);
 
         $surface->addVertex($newVertex);
 
@@ -65,7 +76,7 @@ class SurfaceTest extends TestCase
         $this->assertEquals(4, $surface->getEdges()->count());
         $this->assertEquals($this->edges, $surface->getEdges()->toArray());
 
-        $newEdge = new Edge(10);
+        $newEdge = new Edge(10, $surface);
 
         $surface->addEdge($newEdge);
 

@@ -22,24 +22,25 @@ class Surface
     /**
      * @var Collection<int, Edge>
      */
-    #[ORM\OneToMany(targetEntity: Edge::class, mappedBy: 'surface', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Edge::class, mappedBy: 'surface',  cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $edges;
 
     /**
      * @var Collection<int, Vertex>
      */
-    #[ORM\OneToMany(targetEntity: Vertex::class, mappedBy: 'surface', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Vertex::class, mappedBy: 'surface', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $vertices;
 
     #[ORM\ManyToOne(targetEntity: Room::class, inversedBy: 'surfaces')]
     #[ORM\JoinColumn(nullable: false)]
     private Room $room;
 
-    public function __construct(string $name, array $vertices, array $edges)
+    public function __construct(string $name, array $vertices, array $edges, Room $room)
     {
         $this->name = $name;
         $this->vertices = new ArrayCollection($vertices);
         $this->edges = new ArrayCollection($edges);
+        $this->room = $room;
     }
 
     public function getId(): int

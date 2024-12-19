@@ -23,12 +23,16 @@ class RoomFactory
     {
         $surfaceFactory = new SurfaceFactory();
 
-        $surfaces = $surfaceFactory->generateSurfaces($surfaceCount);
-
-        return new Room(
+        $room = new Room(
             name: $this->generateRoomName(),
-            surfaces: $surfaces,
+            surfaces: [],
         );
+
+        $surfaces = $surfaceFactory->generateSurfaces($surfaceCount, $room);
+
+        $room->addSurfaces($surfaces);
+
+        return $room;
     }
 
     public function generateRooms(int $roomCount, $surfaceCount): array

@@ -3,26 +3,27 @@
 namespace App\Factory;
 
 use App\Entity\Edge;
+use App\Entity\Surface;
 
 class EdgeFactory
 {
-    public function generateSquareEdges(int $max): array
+    public function generateSquareEdgesForSurface(int $max, Surface $surface): array
     {
         return [
-          new Edge($max),
-          new Edge($max),
-          new Edge($max),
-          new Edge($max),
+          new Edge($max, $surface),
+          new Edge($max, $surface),
+          new Edge($max, $surface),
+          new Edge($max, $surface),
         ];
     }
 
-    public function generateRectangularEdges(int $width, int $height): array
+    public function generateRectangularEdgesForSurface(int $width, int $height, Surface $surface): array
     {
         return [
-            new Edge($width),
-            new Edge($height),
-            new Edge($width),
-            new Edge($height),
+            new Edge($width, $surface),
+            new Edge($height, $surface),
+            new Edge($width, $surface),
+            new Edge($height, $surface),
         ];
     }
 }

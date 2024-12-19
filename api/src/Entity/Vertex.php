@@ -20,13 +20,14 @@ class Vertex
     #[ORM\Column]
     private int $y;
 
-    #[ORM\ManyToOne(targetEntity: Surface::class, inversedBy: 'vertices')]
+    #[ORM\ManyToOne(targetEntity: Surface::class, cascade: ['persist', 'remove'], inversedBy: 'vertices')]
     #[ORM\JoinColumn(nullable: false)]
     private Surface $surface;
 
-    public function __construct(int $x, int $y) {
+    public function __construct(int $x, int $y, Surface $surface) {
         $this->x = $x;
         $this->y = $y;
+        $this->surface = $surface;
     }
 
     public function getId(): int

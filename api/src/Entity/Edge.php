@@ -17,13 +17,14 @@ class Edge
     #[ORM\Column]
     private int $length;
 
-    #[ORM\ManyToOne(targetEntity: Surface::class, inversedBy: 'edges')]
+    #[ORM\ManyToOne(targetEntity: Surface::class, cascade: ['persist', 'remove'], inversedBy: 'edges')]
     #[ORM\JoinColumn(nullable: false)]
     private Surface $surface;
 
-    public function __construct(int $length)
+    public function __construct(int $length, Surface $surface)
     {
         $this->length = $length;
+        $this->surface = $surface;
     }
 
     public function getId(): int

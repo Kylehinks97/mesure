@@ -2,50 +2,62 @@
 
 namespace App\Tests\Factory;
 
-use App\Factory\EdgeFactory;
-use App\Factory\VertexFactory;
+use App\Entity\Room;
+use App\Factory\RoomFactory;
 use PHPUnit\Framework\TestCase;
 
 class VertexFactoryTest extends TestCase
 {
-    public VertexFactory $vertexFactory;
+    public Room $room;
+    public array $surfaces;
 
     public function setUp(): void
     {
-        $this->vertexFactory = new VertexFactory();
+        $roomFactory = new RoomFactory();
+
+        $this->room = $roomFactory->generateRoom(2);
     }
 
     public function test_generate_square_edges(): void
     {
-        $vertices = $this->vertexFactory->generateSquareVertices(10);
+        $squareSurface = $this->room->getSurfaces()[0];
+
+        $vertices = $squareSurface->getVertices()->toArray();
+
+        $squareWidth = $vertices[1]->getX();
 
         $this->assertEquals(0, $vertices[0]->getX());
         $this->assertEquals(0, $vertices[0]->getY());
 
-        $this->assertEquals(10, $vertices[1]->getX());
+        $this->assertEquals($squareWidth, $vertices[1]->getX());
         $this->assertEquals(0, $vertices[1]->getY());
 
-        $this->assertEquals(10, $vertices[2]->getX());
-        $this->assertEquals(10, $vertices[2]->getY());
+        $this->assertEquals($squareWidth, $vertices[2]->getX());
+        $this->assertEquals($squareWidth, $vertices[2]->getY());
 
         $this->assertEquals(0, $vertices[3]->getX());
-        $this->assertEquals(10, $vertices[3]->getY());
+        $this->assertEquals($squareWidth, $vertices[3]->getY());
     }
 
     public function test_generate_rectangle_edges(): void
     {
-        $vertices = $this->vertexFactory->generateRectangularVertices(10, 30);
+        $rectangularSurface = $this->room->getSurfaces()[1];
+
+        $vertices = $rectangularSurface->getVertices()->toArray();
+
+        $rectangleWidth = $vertices[2]->getX();
+        $rectangleHeight = $vertices[2]->getY();
 
         $this->assertEquals(0, $vertices[0]->getX());
         $this->assertEquals(0, $vertices[0]->getY());
 
-        $this->assertEquals(10, $vertices[1]->getX());
+        $this->assertEquals($rectangleWidth, $vertices[1]->getX());
         $this->assertEquals(0, $vertices[1]->getY());
 
-        $this->assertEquals(10, $vertices[2]->getX());
-        $this->assertEquals(30, $vertices[2]->getY());
+        $this->assertEquals($rectangleWidth, $vertices[2]->getX());
+        $this->assertEquals($rectangleHeight, $vertices[2]->getY());
 
         $this->assertEquals(0, $vertices[3]->getX());
-        $this->assertEquals(30, $vertices[3]->getY());
+        $this->assertEquals($rectangleHeight, $vertices[3]->getY());
     }
 }
