@@ -32,6 +32,6 @@ final class Version20241217134030 extends AbstractMigration
     {
         // this down() migration is auto-generated, please modify it to your needs
 
-        $this->addSql('DROP TABLE main.vertex');
+        $this->addSql('DROP TABLE main.edge');
     }
 }

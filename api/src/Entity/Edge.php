@@ -6,6 +6,7 @@ use App\Repository\EdgeRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: EdgeRepository::class)]
+#[ORM\Table(name: 'edge', schema: 'main')]
 class Edge
 {
     #[ORM\Id]

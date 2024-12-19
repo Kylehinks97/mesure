@@ -6,6 +6,7 @@ use App\Repository\VertexRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: VertexRepository::class)]
+#[ORM\Table(name: 'vertex', schema: 'main')]
 class Vertex
 {
     #[ORM\Id]
