@@ -1,7 +1,8 @@
 <?php declare(strict_types=1);
 
+namespace App\Tests;
+
 use App\Entity\Room;
-use App\Entity\Surface;
 use App\Factory\RoomFactory;
 use App\Factory\SurfaceFactory;
 use PHPUnit\Framework\TestCase;
@@ -39,8 +40,7 @@ class RoomTest extends TestCase
 
     public function test_I_can_add_a_surfaces(): void
     {
-        //TODO: Prevent or at least warn, that there is a square generator method, if we pass the same width and height.
-        $newSurface = $this->surfaceFactory->generateRectangularSurface(10, 40);
+        $newSurface = $this->surfaceFactory->generateRectangularSurface(10, 40, $this->room);
 
         $this->room->addSurface($newSurface);
 
@@ -72,8 +72,8 @@ class RoomTest extends TestCase
     public function test_I_can_add_multiple_surfaces(): void
     {
         $newSurfaces = [
-            $this->surfaceFactory->generateRectangularSurface(10, 40),
-            $this->surfaceFactory->generateSquareSurface(20)
+            $this->surfaceFactory->generateRectangularSurface(10, 40, $this->room),
+            $this->surfaceFactory->generateSquareSurface(20, $this->room)
         ];
 
         $surfaces = $this->room->getSurfaces()->toArray();

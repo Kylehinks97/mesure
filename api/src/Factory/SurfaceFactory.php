@@ -2,7 +2,7 @@
 
 namespace App\Factory;
 
-use App\Entity\Edge;
+use App\Entity\Room;
 use App\Entity\Surface;
 
 class SurfaceFactory
@@ -27,33 +27,45 @@ class SurfaceFactory
         return $names[array_rand($names)];
     }
 
-    public function generateSquareSurface(int $max): Surface
+    public function generateSquareSurface(int $max, Room $room): Surface
     {
-        return new Surface(
+        $surface = new Surface(
             name: $this->generateSurfaceName(),
-            vertices: (new VertexFactory())->generateSquareVertices($max),
-            edges: (new EdgeFactory())->generateSquareEdges($max)
+            vertices: [],
+            edges: [],
+            room: $room
         );
+
+        $surface->addEdges((new EdgeFactory())->generateSquareEdgesForSurface($max, $surface));
+        $surface->addVertices((new VertexFactory())->generateSquareVertices($max, $surface));
+
+        return $surface;
     }
 
-    public function generateRectangularSurface(int $width, int $height): Surface
+    public function generateRectangularSurface(int $width, int $height, Room $room): Surface
     {
-        return new Surface(
+        $surface = new Surface(
             name: $this->generateSurfaceName(),
-            vertices: (new VertexFactory())->generateRectangularVertices($width, $height),
-            edges: (new EdgeFactory())->generateRectangularEdges($width, $height)
+            vertices: [],
+            edges: [],
+            room: $room
         );
+
+        $surface->addEdges((new EdgeFactory())->generateRectangularEdgesForSurface($width, $height, $surface));
+        $surface->addVertices((new VertexFactory())->generateRectangularVertices($width, $height, $surface));
+
+        return $surface;
     }
 
-    public function generateSurfaces(int $surfaceCount): array
+    public function generateSurfaces(int $surfaceCount, Room $room): array
     {
         $surfaces = [];
 
         for ($i = 0; $i < $surfaceCount; $i++) {
             if ($i % 2 === 0) {
-                $surfaces[] = $this->generateSquareSurface(random_int(10, 100));
+                $surfaces[] = $this->generateSquareSurface(random_int(10, 100), $room);
             } else {
-                $surfaces[] = $this->generateRectangularSurface(random_int(10, 100), random_int(10, 100));
+                $surfaces[] = $this->generateRectangularSurface(random_int(10, 100), random_int(10, 100), $room);
             }
         }
 

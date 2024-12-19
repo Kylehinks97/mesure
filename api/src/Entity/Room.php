@@ -22,7 +22,7 @@ class Room
     /**
      * @var Collection<int, Surface>
      */
-    #[ORM\OneToMany(targetEntity: Surface::class, mappedBy: 'room', orphanRemoval: true)]
+    #[ORM\OneToMany(targetEntity: Surface::class, mappedBy: 'room', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $surfaces;
 
     public function __construct(string $name, array $surfaces)
