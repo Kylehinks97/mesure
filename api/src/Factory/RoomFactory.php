@@ -3,6 +3,7 @@
 namespace App\Factory;
 
 use App\Entity\Room;
+use App\Entity\Story;
 
 class RoomFactory
 {
@@ -19,7 +20,7 @@ class RoomFactory
         return $names[array_rand($names)];
     }
 
-    public function generateRoom(int $surfaceCount): Room
+    public function generateRoom(int $surfaceCount, Story $story): Room
     {
         $surfaceFactory = new SurfaceFactory();
 
@@ -28,6 +29,8 @@ class RoomFactory
             surfaces: [],
         );
 
+        $room->setStory($story);
+
         $surfaces = $surfaceFactory->generateSurfaces($surfaceCount, $room);
 
         $room->addSurfaces($surfaces);
@@ -35,12 +38,12 @@ class RoomFactory
         return $room;
     }
 
-    public function generateRooms(int $roomCount, $surfaceCount): array
+    public function generateRooms(int $roomCount, $surfaceCount, Story $story): array
     {
         $rooms = [];
 
         for ($i = 0; $i < $roomCount; $i++) {
-            $rooms[] = $this->generateRoom($surfaceCount);
+            $rooms[] = $this->generateRoom($surfaceCount, $story);
         }
 
         return $rooms;

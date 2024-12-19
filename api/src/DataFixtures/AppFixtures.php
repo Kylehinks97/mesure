@@ -2,25 +2,25 @@
 
 namespace App\DataFixtures;
 
-use App\Factory\RoomFactory;
+use App\Factory\StoryFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
 class AppFixtures extends Fixture
 {
-    private RoomFactory $roomFactory;
+    private StoryFactory $storyFactory;
 
-    public function __construct(RoomFactory $roomFactory)
+    public function __construct(StoryFactory $storyFactory)
     {
-        $this->roomFactory = $roomFactory;
+        $this->storyFactory = $storyFactory;
     }
 
     public function load(ObjectManager $manager): void
     {
-        $rooms = $this->roomFactory->generateRooms(roomCount: 1, surfaceCount: 4);
+        $stories = $this->storyFactory->generateStories(storyCount: 3, roomCount: 5, surfaceCount: 4);
 
-        foreach ($rooms as $room) {
-            $manager->persist($room);
+        foreach ($stories as $story) {
+            $manager->persist($story);
         }
 
         $manager->flush();
