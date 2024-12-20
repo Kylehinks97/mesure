@@ -25,6 +25,10 @@ class Story
     #[ORM\OneToMany(targetEntity: Room::class, mappedBy: 'story',  cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $rooms;
 
+    #[ORM\ManyToOne(targetEntity: Building::class, cascade: ['persist', 'remove'], inversedBy: 'stories')]
+    #[ORM\JoinColumn(nullable: false)]
+    private Building $building;
+
     public function __construct(string $name, array $rooms)
     {
         $this->name = $name;
@@ -91,5 +95,17 @@ class Story
 
             $this->rooms->add($room);
         }
+    }
+
+    public function getBuilding(): ?Building
+    {
+        return $this->building;
+    }
+
+    public function setBuilding(?Building $building): static
+    {
+        $this->building = $building;
+
+        return $this;
     }
 }
