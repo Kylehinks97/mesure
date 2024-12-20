@@ -43,7 +43,7 @@ class BuildingTest extends TestCase
 
     public function test_I_can_add_a_story(): void
     {
-        $newStory = (new StoryFactory())->generateStory(3, 4);
+        $newStory = (new StoryFactory())->generateStory(3, 4, $this->building);
 
         $this->building->addStory($newStory);
 
@@ -62,7 +62,7 @@ class BuildingTest extends TestCase
 
     public function test_I_can_add_multiple_stories(): void
     {
-        $newStories = (new StoryFactory())->generateStories(3, 3, 4);
+        $newStories = (new StoryFactory())->generateStories(3, 3, 4, $this->building);
 
         $stories = $this->building->getStories();
 

@@ -2,6 +2,7 @@
 
 namespace App\Tests\Entity;
 
+use App\Entity\Building;
 use App\Entity\Room;
 use App\Entity\Story;
 use App\Factory\StoryFactory;
@@ -13,7 +14,11 @@ class StoryTest extends TestCase
 
     public function setUp(): void
     {
-        $this->story = (new StoryFactory())->generateStory(10, 4);
+        $this->story = (new StoryFactory())->generateStory(
+            roomCount: 10,
+            surfaceCount: 4,
+            building: new Building('test', [])
+        );
     }
 
     public function test_can_add_and_remove_a_room(): void

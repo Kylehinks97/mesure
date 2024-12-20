@@ -28,7 +28,7 @@ class BuildingFactory
             stories: []
         );
 
-        $stories = (new StoryFactory())->generateStories($storyCount, $roomCount, $surfaceCount);
+        $stories = (new StoryFactory())->generateStories($storyCount, $roomCount, $surfaceCount, $building);
 
         $building->addStories($stories);
 
