@@ -3,46 +3,39 @@
 namespace App\Tests\Factory;
 
 use App\Entity\Room;
-use App\Factory\RoomFactory;
+use App\Factory\EdgeFactory;
+use App\Factory\SurfaceFactory;
 use PHPUnit\Framework\TestCase;
 
 class EdgeFactoryTest extends TestCase
 {
-    public Room $room;
-    public array $surfaces;
+    public EdgeFactory $edgeFactory;
 
     public function setUp(): void
     {
-        $roomFactory = new RoomFactory();
-
-        $this->room = $roomFactory->generateRoom(2);
+        $this->edgeFactory = new EdgeFactory();
     }
 
     public function test_generate_square_edges(): void
     {
-        $squareSurface = $this->room->getSurfaces()[0];
+        $squareSurface = (new SurfaceFactory())->generateSquareSurface(10, new Room('test', []));
 
         $edges = $squareSurface->getEdges();
 
-        $length = $edges[0]->getLength();
-
         foreach ($edges as $edge) {
-            $this->assertEquals($length, $edge->getLength());
+            $this->assertEquals(10, $edge->getLength());
         }
     }
 
     public function test_generate_rectangle_edges(): void
     {
-        $rectangularSurface = $this->room->getSurfaces()[1];
+        $rectangularSurface = (new SurfaceFactory())->generateRectangularSurface(10, 20, new Room('test', []));
 
         $edges = $rectangularSurface->getEdges();
 
-        $width = $edges[0]->getLength();
-        $height = $edges[1]->getLength();
-
-        $this->assertEquals($width, $edges[0]->getLength());
-        $this->assertEquals($height, $edges[1]->getLength());
-        $this->assertEquals($width, $edges[2]->getLength());
-        $this->assertEquals($height, $edges[3]->getLength());
+        $this->assertEquals(10, $edges[0]->getLength());
+        $this->assertEquals(20, $edges[1]->getLength());
+        $this->assertEquals(10, $edges[2]->getLength());
+        $this->assertEquals(20, $edges[3]->getLength());
     }
 }

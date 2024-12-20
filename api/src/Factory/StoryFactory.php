@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace App\Factory;
 
@@ -21,7 +21,7 @@ class StoryFactory
         return $names[array_rand($names)];
     }
 
-    public function generateStory(int $roomCount, $surfaceCount): Story
+    public function generateStory(int $roomCount, int $surfaceCount): Story
     {
         $story = new Story(
             name: $this->generateStoryName(),

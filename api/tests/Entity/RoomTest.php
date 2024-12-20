@@ -1,32 +1,27 @@
 <?php declare(strict_types=1);
 
-namespace App\Tests;
+namespace App\Tests\Entity;
 
 use App\Entity\Room;
+use App\Entity\Story;
 use App\Factory\RoomFactory;
 use App\Factory\SurfaceFactory;
 use PHPUnit\Framework\TestCase;
 
 class RoomTest extends TestCase
 {
-    public SurfaceFactory $surfaceFactory;
-    public RoomFactory $roomFactory;
-
     public Room $room;
 
     public function setUp(): void
     {
-        parent::setUp();
-
-        $this->surfaceFactory = new SurfaceFactory();
-        $this->roomFactory = new RoomFactory();
-
-        $this->room = $this->roomFactory->generateRoom(4);
+        $this->room = (new RoomFactory())->generateRoom(4, new Story('test', []));
     }
 
     public function test_I_can_make_a_valid_room(): void
     {
        $this->assertEquals(4, $this->room->getSurfaces()->count());
+       $this->assertNotNull($this->room->getStory());
+       $this->assertEquals('test', $this->room->getStory()->getName());
     }
 
     public function test_I_can_remove_a_surfaces(): void
@@ -35,12 +30,12 @@ class RoomTest extends TestCase
 
         $this->room->removeSurface($surfaces[0]);
 
-        $this->assertEquals(3, $this->room->getSurfaces()->count());
+        $this->assertCount(3, $this->room->getSurfaces());
     }
 
     public function test_I_can_add_a_surfaces(): void
     {
-        $newSurface = $this->surfaceFactory->generateRectangularSurface(10, 40, $this->room);
+        $newSurface = (new SurfaceFactory())->generateSquareSurface(10, $this->room);
 
         $this->room->addSurface($newSurface);
 
@@ -72,8 +67,8 @@ class RoomTest extends TestCase
     public function test_I_can_add_multiple_surfaces(): void
     {
         $newSurfaces = [
-            $this->surfaceFactory->generateRectangularSurface(10, 40, $this->room),
-            $this->surfaceFactory->generateSquareSurface(20, $this->room)
+            (new SurfaceFactory())->generateSquareSurface(10, $this->room),
+            (new SurfaceFactory())->generateSquareSurface(20, $this->room)
         ];
 
         $surfaces = $this->room->getSurfaces()->toArray();
