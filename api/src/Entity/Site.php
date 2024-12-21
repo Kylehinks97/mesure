@@ -70,4 +70,26 @@ class Site
     {
         $this->buildings->removeElement($building);
     }
+
+    public function removeBuildings(array $buildings): void
+    {
+        foreach ($buildings as $building) {
+            if (!$building instanceof Building) {
+                throw new \RuntimeException('Building must be an instance of Building');
+            }
+
+            $this->buildings->removeElement($building);
+        }
+    }
+
+    public function addBuildings(array $buildings): void
+    {
+        foreach ($buildings as $building) {
+            if (!$building instanceof Building) {
+                throw new \RuntimeException('Building must be an instance of Building');
+            }
+
+            $this->buildings->add($building);
+        }
+    }
 }
