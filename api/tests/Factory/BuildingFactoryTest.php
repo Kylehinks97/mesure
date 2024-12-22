@@ -2,6 +2,7 @@
 
 namespace App\Tests\Factory;
 
+use App\Entity\Site;
 use App\Factory\BuildingFactory;
 use PHPUnit\Framework\TestCase;
 
@@ -19,7 +20,8 @@ class BuildingFactoryTest extends TestCase
         $building = $this->buildingFactory->generateBuilding(
             storyCount: 2,
             roomCount: 5,
-            surfaceCount: 4
+            surfaceCount: 4,
+            site: new Site('test', [])
         );
 
         foreach ($building->getStories() as $story) {
@@ -37,7 +39,8 @@ class BuildingFactoryTest extends TestCase
             buildingCount: 3,
             storyCount: 5,
             roomCount: 4,
-            surfaceCount: 3
+            surfaceCount: 3,
+            site: new Site('test', [])
         );
 
         $this->assertCount(3, $buildings);

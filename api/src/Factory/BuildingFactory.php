@@ -22,13 +22,14 @@ class BuildingFactory
         return $names[array_rand($names)];
     }
 
-    public function generateBuilding(int $storyCount, int $roomCount, int $surfaceCount, $site): Building
+    public function generateBuilding(int $storyCount, int $roomCount, int $surfaceCount, Site $site): Building
     {
         $building = new Building(
             name: $this->generateBuildingName(),
-            stories: [],
-            site: $site
+            stories: []
         );
+
+        $building->setSite($site);
 
         $stories = (new StoryFactory())->generateStories($storyCount, $roomCount, $surfaceCount, $building);
 

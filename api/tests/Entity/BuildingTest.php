@@ -3,6 +3,7 @@
 namespace App\Tests\Entity;
 
 use App\Entity\Building;
+use App\Entity\Site;
 use App\Factory\BuildingFactory;
 use App\Factory\StoryFactory;
 use PHPUnit\Framework\TestCase;
@@ -13,7 +14,7 @@ class BuildingTest extends TestCase
 
     public function setUp(): void
     {
-        $this->building = (new BuildingFactory())->generateBuilding(storyCount: 2, roomCount: 3, surfaceCount: 4);
+        $this->building = (new BuildingFactory())->generateBuilding(storyCount: 2, roomCount: 3, surfaceCount: 4, site: new Site('test', []));
     }
 
     public function test_I_can_make_a_valid_building(): void

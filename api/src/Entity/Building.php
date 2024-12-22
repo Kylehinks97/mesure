@@ -29,11 +29,10 @@ class Building
     #[ORM\JoinColumn(nullable: false)]
     private Site $site;
 
-    public function __construct(string $name, array $stories, Site $site)
+    public function __construct(string $name, array $stories)
     {
         $this->name = $name;
         $this->stories = new ArrayCollection($stories);
-        $this->site = $site;
     }
 
     public function getId(): int
