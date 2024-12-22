@@ -25,6 +25,10 @@ class Site
     #[ORM\OneToMany(targetEntity: Building::class, mappedBy: 'site', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $buildings;
 
+    #[ORM\ManyToOne(inversedBy: 'sites')]
+    #[ORM\JoinColumn(nullable: false)]
+    private Project $project;
+
     public function __construct(string $name, array $buildings)
     {
         $this->name = $name;
@@ -91,5 +95,17 @@ class Site
 
             $this->buildings->add($building);
         }
+    }
+
+    public function getProject(): ?Project
+    {
+        return $this->project;
+    }
+
+    public function setProject(?Project $project): static
+    {
+        $this->project = $project;
+
+        return $this;
     }
 }
