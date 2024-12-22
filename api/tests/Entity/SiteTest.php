@@ -3,11 +3,9 @@
 namespace App\Tests\Entity;
 
 use App\Entity\Building;
-use App\Entity\Room;
+use App\Entity\Project;
 use App\Entity\Site;
-use App\Entity\Story;
 use App\Factory\SiteFactory;
-use App\Factory\StoryFactory;
 use PHPUnit\Framework\TestCase;
 
 class SiteTest extends TestCase
@@ -21,6 +19,7 @@ class SiteTest extends TestCase
             storyCount: 2,
             roomCount: 10,
             surfaceCount: 4,
+            project: new Project('name', [])
         );
     }
 
