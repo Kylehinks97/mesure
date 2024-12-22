@@ -2,6 +2,7 @@
 
 namespace App\Factory;
 
+use App\Entity\Project;
 use App\Entity\Site;
 
 class SiteFactory
@@ -32,7 +33,8 @@ class SiteFactory
         int $buildingCount,
         int $storyCount,
         int $roomCount,
-        int $surfaceCount
+        int $surfaceCount,
+        Project $project
     ): Site
     {
         $site = new Site(
@@ -40,14 +42,29 @@ class SiteFactory
             buildings: []
         );
 
-        $buildings = (new BuildingFactory())->generateBuildings($buildingCount, $storyCount, $roomCount, $surfaceCount, $site);
+        $buildings = (new BuildingFactory())->generateBuildings(
+            $buildingCount,
+            $storyCount,
+            $roomCount,
+            $surfaceCount,
+            $site
+        );
+
+        $site->setProject($project);
 
         $site->addBuildings($buildings);
 
         return $site;
     }
 
-    public function generateSites(int $siteCount, int $buildingCount, int $storyCount, int $roomCount, int $surfaceCount): array
+    public function generateSites(
+        int $siteCount,
+        int $buildingCount,
+        int $storyCount,
+        int $roomCount,
+        int $surfaceCount,
+        Project $project
+    ): array
     {
         $sites = [];
 
@@ -56,7 +73,8 @@ class SiteFactory
                 $buildingCount,
                 $storyCount,
                 $roomCount,
-                $surfaceCount
+                $surfaceCount,
+                $project
             );
         }
 

@@ -70,4 +70,26 @@ class Project
     {
         $this->sites->removeElement($site);
     }
+
+    public function removeSites(array $sites): void
+    {
+        foreach ($sites as $site) {
+            if (!$site instanceof Site) {
+                    throw new \RuntimeException('Site must be an instance of Site');
+            }
+
+            $this->sites->removeElement($site);
+        }
+    }
+
+    public function addSites(array $sites): void
+    {
+        foreach ($sites as $site) {
+            if (!$site instanceof Site) {
+                throw new \RuntimeException('Site must be an instance of Site');
+            }
+
+            $this->sites->add($site);
+        }
+    }
 }
