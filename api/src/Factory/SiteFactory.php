@@ -40,7 +40,7 @@ class SiteFactory
             buildings: []
         );
 
-        $buildings = (new BuildingFactory())->generateBuildings($buildingCount, $storyCount, $roomCount, $surfaceCount);
+        $buildings = (new BuildingFactory())->generateBuildings($buildingCount, $storyCount, $roomCount, $surfaceCount, $site);
 
         $site->addBuildings($buildings);
 

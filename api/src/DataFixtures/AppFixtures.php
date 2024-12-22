@@ -17,7 +17,8 @@ class AppFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
-        $sites = $this->siteFactory->generateSite(
+        $sites = $this->siteFactory->generateSites(
+            siteCount: 2,
             buildingCount: 2,
             storyCount: 3,
             roomCount: 5,
