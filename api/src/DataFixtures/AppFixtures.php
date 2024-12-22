@@ -2,31 +2,32 @@
 
 namespace App\DataFixtures;
 
-use App\Factory\SiteFactory;
+use App\Factory\ProjectFactory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
 class AppFixtures extends Fixture
 {
-    private SiteFactory $siteFactory;
+    private ProjectFactory $projectFactory;
 
-    public function __construct(SiteFactory $siteFactory)
+    public function __construct(ProjectFactory $projectFactory)
     {
-        $this->siteFactory = $siteFactory;
+        $this->projectFactory = $projectFactory;
     }
 
     public function load(ObjectManager $manager): void
     {
-        $sites = $this->siteFactory->generateSites(
+        $projects = $this->projectFactory->generateProjects(
+            projectCount: 2,
             siteCount: 2,
             buildingCount: 2,
-            storyCount: 3,
-            roomCount: 5,
-            surfaceCount: 4
+            storyCount: 2,
+            roomCount: 2,
+            surfaceCount: 2
         );
 
-        foreach ($sites as $site) {
-            $manager->persist($site);
+        foreach ($projects as $project) {
+            $manager->persist($project);
         }
 
         $manager->flush();
