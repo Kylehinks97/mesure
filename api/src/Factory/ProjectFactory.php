@@ -2,9 +2,7 @@
 
 namespace App\Factory;
 
-use App\Entity\Building;
 use App\Entity\Project;
-use App\Entity\Site;
 
 class ProjectFactory
 {

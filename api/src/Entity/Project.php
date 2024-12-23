@@ -25,6 +25,13 @@ class Project
     #[ORM\OneToMany(targetEntity: Site::class, mappedBy: 'project', cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $sites;
 
+    /**
+     * @var Collection<int, User>
+     */
+    #[ORM\ManyToMany(targetEntity: User::class, mappedBy: 'projects')]
+    #[ORM\JoinTable(name: 'main.user_project')]
+    private Collection $users;
+
     public function __construct(string $name, array $sites)
     {
         $this->name = $name;
@@ -91,5 +98,28 @@ class Project
 
             $this->sites->add($site);
         }
+    }
+
+    /**
+     * @return Collection<int, User>
+     */
+    public function getUsers(): Collection
+    {
+        return $this->users;
+    }
+
+    public function addUser(User $user): static
+    {
+        if (!$this->users->contains($user)) {
+            $this->users->add($user);
+            $user->addProject($this);
+        }
+
+        return $this;
+    }
+
+    public function removeUser(User $user): static
+    {
+        $this->users->removeElement($user);
     }
 }
