@@ -1,0 +1,7 @@
+path: /home/kyle/repos/side-projects/mesure/visualiser/YOLO_dataset
+train: default/images
+val: default/images
+
+names: 
+  0: Wall
+  1: Paper
