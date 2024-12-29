@@ -1,5 +1,5 @@
 import {type ChangeEvent, useState} from "react";
-import {login} from "../api.tsx";
+import {login} from "../api.ts";
 
 export default function LoginForm() {
 	const [email, setEmail] = useState<string>("");
