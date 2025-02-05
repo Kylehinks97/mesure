@@ -84,7 +84,7 @@ def measureWallFromVideo(modelPath, videoPath):
             if cv.waitKey(1) & 0xFF == ord('q'):
                 break
 
-    printResults(measurements, object_counts)
+    printResults(measurements, object_counts, videoPath)
 
     video.release()
     cv.destroyAllWindows()

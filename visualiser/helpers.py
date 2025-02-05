@@ -62,20 +62,68 @@ def makeMeasurement(frame, measurements, approx, paper_width_px, paper_height_px
 
     print(f"Width: {wall_width_mm:.2f} mm, Height: {wall_height_mm:.2f} mm")
 
-def printResults(measurements, object_counts):
+def printResults(measurements, object_counts, videoPath):
+    divider = '------------------------------------------------------------------------------------------------------------------'
     average_measurement = calculateAverageMeasurement(measurements)
 
-    print('------------------------------------------------------------------------------------------------------------------')
+    print(divider)
     print(f"Measurements used: {len(measurements)}")
 
     if average_measurement:    
         print(f"Average width: {average_measurement['average_width']}mm, Average height: {average_measurement['average_height']}mm")
 
-    print('------------------------------------------------------------------------------------------------------------------')
+    width, height = printExpectedResults(videoPath)
+
+    print(divider)
+
+    printDifferences(width, height, average_measurement['average_width'], average_measurement['average_height'])
+
+    print(divider)
 
     for label, count in object_counts.items():
         print(f"{label}: {count} detections")
 
-    print('------------------------------------------------------------------------------------------------------------------')
+    print(divider)
+
     print(measurements)
-    print('------------------------------------------------------------------------------------------------------------------')
+
+    print(divider)
+
+def printExpectedResults(videoPath):
+    return_string = 'Expected: '
+
+    height = ''
+    width = ''
+
+    if videoPath == 'test_videos/wall-one.mov':
+        width = '3800'
+        height = '2200'
+    if videoPath == 'test_videos/wall-two.mov':
+        width = '955'
+        height = '2060'
+    if videoPath == 'test_videos/wall-three.mov':
+        width = '650'
+        height = '2370'
+
+    print(return_string + width + 'mm' + ' x ' + height + 'mm')
+
+    return width, height
+
+def printDifferences(width, height, average_width, average_height):
+    width = int(width)
+    height = int(height)
+    average_width = int(average_width)
+    average_height = int(average_height)
+
+    print('Differences:')
+
+    indent = '  '
+
+    height_diff = abs(average_height - height)
+    width_diff = abs(average_width - width)
+
+    height_percentage_diff = (height_diff / height) * 100 if height != 0 else 0
+    width_percentage_diff = (width_diff / width) * 100 if width != 0 else 0
+
+    print(f"{indent}Height: {height_diff}mm ({height_percentage_diff:.2f}%)")
+    print(f"{indent}Width: {width_diff}mm ({width_percentage_diff:.2f}%)")
